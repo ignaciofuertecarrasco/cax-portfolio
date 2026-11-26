@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>One Vane, Whole CAX Chain</title>
+<meta name="description" content="Simulation engineering portfolio of Ignacio Fuerte Carrasco: validated CFD, CAD, FEA, CAM, machine-learning surrogates and containerised solver components around one turbine vane.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* One reading column with full-width figure bands; the chain diagram is the spine, the cards are the index. */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --ink: #141a24;
+  --muted: #566173;
+  --line: #d9dee6;
+  --hot: #c2410c;      /* hot gas: CFD family */
+  --cool: #0e7490;     /* coolant: structure */
+  --hot-soft: #fdebe1;
+  --cool-soft: #ddf1f5;
+  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f141b; --surface: #161d27; --ink: #e8edf4; --muted: #9aa7b8; --line: #2a3442;
+    --hot: #fb8b4b; --cool: #4cc3d9; --hot-soft: #3a2216; --cool-soft: #12313a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f141b; --surface: #161d27; --ink: #e8edf4; --muted: #9aa7b8; --line: #2a3442;
+  --hot: #fb8b4b; --cool: #4cc3d9; --hot-soft: #3a2216; --cool-soft: #12313a; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 48px;
+}
+main { max-width: 1000px; margin: 0 auto; display: grid; gap: 60px; }
+.col { max-width: 70ch; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; letter-spacing: -0.01em; }
+h2 { font-size: 1.6rem; font-weight: 700; }
+h3 { font-size: 1.08rem; font-weight: 700; }
+p { margin: 0; }
+a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
+a:hover { text-decoration-color: currentColor; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.lede { font-size: 1.15rem; color: var(--muted); }
+.stack { display: grid; gap: 14px; }
+header.hero { padding-top: 44px; display: grid; gap: 18px; }
+.who { font-family: var(--font-mono); font-size: 0.9rem; color: var(--muted); }
+.who b { color: var(--ink); font-weight: 500; }
+code, .mono { font-family: var(--font-mono); font-size: 0.88em; }
+/* chain diagram */
+.chain { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 18px 12px; }
+.chain svg { display: block; min-width: 860px; width: 100%; height: auto; }
+.chain text { font-family: var(--font-body); fill: var(--ink); }
+.chain .small { font-size: 11px; fill: var(--muted); }
+.chain .box { fill: var(--surface); stroke: var(--line); stroke-width: 1.2; }
+.chain .hot { fill: var(--hot-soft); stroke: var(--hot); }
+.chain .cool { fill: var(--cool-soft); stroke: var(--cool); }
+.chain .arrow { stroke: var(--muted); stroke-width: 1.4; fill: none; }
+.chain .tag { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.06em; }
+.chain .tag.t1 { fill: var(--hot); } .chain .tag.t2 { fill: var(--cool); } .chain .tag.t3 { fill: var(--ink); }
+/* capability map */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 680px; font-size: 0.93rem; }
+th, td { text-align: left; vertical-align: top; padding: 11px 14px; border-bottom: 1px solid var(--line); }
+th { font-family: var(--font-mono); font-weight: 500; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 600; width: 28%; }
+td .repo, td a.repo { font-family: var(--font-mono); font-size: 0.8rem; white-space: nowrap; }
+/* repository cards */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--line); border-radius: 6px;
+  padding: 16px 16px 14px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.card.c1 { border-top-color: var(--hot); } .card.c2 { border-top-color: var(--cool); } .card.c3 { border-top-color: var(--ink); }
+.card .name { font-family: var(--font-mono); font-size: 0.86rem; font-weight: 500; overflow-wrap: anywhere; }
+.card .q { font-size: 0.95rem; }
+.card .num { font-family: var(--font-mono); font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.card .lbl { font-size: 0.84rem; color: var(--muted); }
+/* project sections */
+.project { display: grid; gap: 20px; }
+.project-head { display: grid; gap: 6px; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.fact { border-top: 2px solid var(--line); padding-top: 10px; display: grid; gap: 4px; min-width: 0; }
+.fact .num { font-family: var(--font-mono); font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+.fact .lbl { font-size: 0.88rem; color: var(--muted); }
+.p1 .fact { border-top-color: var(--hot); }
+.p2 .fact { border-top-color: var(--cool); }
+.p3 .fact { border-top-color: var(--ink); }
+figure { margin: 0; display: grid; gap: 8px; min-width: 0; }
+figure img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
+figcaption { font-size: 0.85rem; color: var(--muted); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.pair > * { min-width: 0; }
+.hero-fig { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 22px; align-items: start; }
+ul.plain { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; }
+.finding { display: grid; grid-template-columns: 7.5rem 1fr; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); }
+.finding .tool { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); }
+.finding > div { min-width: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
+.btn { font-family: var(--font-mono); font-size: 0.9rem; padding: 9px 14px; border-radius: 6px; text-decoration: none;
+  background: var(--hot); color: #fff; border: 1px solid var(--hot); }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn:hover { filter: brightness(1.08); }
+.contact { font-family: var(--font-mono); font-size: 0.92rem; display: grid; gap: 4px; overflow-wrap: anywhere; }
+@media (max-width: 720px) {
+  .pair, .hero-fig { grid-template-columns: 1fr; }
+  .finding { grid-template-columns: 1fr; gap: 4px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <p class="eyebrow">Simulation engineering portfolio</p>
+    <h1>One turbine vane, the whole CAX chain</h1>
+    <p class="lede col">CFD, CAD, meshing, FEA (thermal, static, modal), CAM, data delivery to machine learning and
+      containerised, differentiable solver components, built around one public benchmark: the VKI LS-89
+      high-pressure nozzle guide vane. Every step is automated in Python, checked against something independent,
+      and runs on a laptop CPU.</p>
+    <p class="who"><b>Ignacio Fuerte Carrasco</b> · CFD engineer, aero-thermal · Madrid</p>
+    <p class="actions"><a class="btn" href="demo/">Try the live surrogate demo →</a>
+      <a class="btn ghost" href="https://github.com/ignaciofuertecarrasco">All repositories on GitHub</a></p>
+  </header>
+
+  <section class="stack" aria-label="The chain">
+    <div class="chain">
+      <svg viewBox="0 0 960 250" role="img" aria-label="Workflow from CFD to FEA, CAM, data and components">
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/>
+          </marker>
+        </defs>
+        <text x="10" y="22" class="tag t1">TURBOAI FAMILY</text>
+        <rect x="10" y="34" width="190" height="78" rx="5" class="box hot"/>
+        <text x="22" y="60" font-weight="600" font-size="14">OpenFOAM RANS</text>
+        <text x="22" y="80" class="small">validated vs VKI wind tunnel</text>
+        <text x="22" y="97" class="small">+ viscousWork fvOption (C++)</text>
+        <rect x="10" y="140" width="190" height="78" rx="5" class="box hot"/>
+        <text x="22" y="166" font-weight="600" font-size="14">ML · design · agent</text>
+        <text x="22" y="186" class="small">GP, MeshGraphNet, hybrid model</text>
+        <text x="22" y="203" class="small">CFD-verified design, MCP tools</text>
+        <path d="M105 112 V 138" class="arrow" marker-end="url(#ah)"/>
+
+        <text x="250" y="22" class="tag t2">VANE-THERMOMECH</text>
+        <path d="M200 73 H 246" class="arrow" marker-end="url(#ah)"/>
+        <text x="206" y="66" class="small">T_aw, h, p</text>
+        <rect x="250" y="34" width="130" height="78" rx="5" class="box cool"/>
+        <text x="262" y="60" font-weight="600" font-size="14">CAD</text>
+        <text x="262" y="80" class="small">CadQuery → STEP</text>
+        <text x="262" y="97" class="small">layout checks</text>
+        <path d="M380 73 H 406" class="arrow" marker-end="url(#ah)"/>
+        <rect x="410" y="34" width="130" height="78" rx="5" class="box cool"/>
+        <text x="422" y="60" font-weight="600" font-size="14">Mesh</text>
+        <text x="422" y="80" class="small">gmsh C3D10</text>
+        <text x="422" y="97" class="small">mesh study</text>
+        <path d="M540 73 H 566" class="arrow" marker-end="url(#ah)"/>
+        <rect x="570" y="34" width="170" height="78" rx="5" class="box cool"/>
+        <text x="582" y="60" font-weight="600" font-size="14">CalculiX FEA</text>
+        <text x="582" y="80" class="small">thermal ⇄ 1D coolant</text>
+        <text x="582" y="97" class="small">static · modal</text>
+        <rect x="250" y="140" width="130" height="78" rx="5" class="box cool"/>
+        <text x="262" y="166" font-weight="600" font-size="14">CAM</text>
+        <text x="262" y="186" class="small">toolpath · G-code</text>
+        <text x="262" y="203" class="small">gouge + form check</text>
+        <path d="M315 112 V 138" class="arrow" marker-end="url(#ah)"/>
+        <rect x="570" y="140" width="170" height="78" rx="5" class="box cool"/>
+        <text x="582" y="166" font-weight="600" font-size="14">Design sweep</text>
+        <text x="582" y="186" class="small">Sobol plan, resumable</text>
+        <text x="582" y="203" class="small">HDF5 + data card + hash</text>
+        <path d="M655 112 V 138" class="arrow" marker-end="url(#ah)"/>
+
+        <text x="790" y="22" class="tag t3">CAX-COMPONENTS</text>
+        <rect x="790" y="34" width="160" height="184" rx="5" class="box"/>
+        <text x="802" y="60" font-weight="600" font-size="14">Tesseract images</text>
+        <text x="802" y="84" class="small">cascade-cfd (OpenFOAM)</text>
+        <text x="802" y="102" class="small">vane-fea (CalculiX)</text>
+        <text x="802" y="120" class="small">vane-surrogate (JAX)</text>
+        <text x="802" y="150" class="small">CFD → FEA across</text>
+        <text x="802" y="166" class="small">containers</text>
+        <text x="802" y="190" class="small">jax.grad design loop,</text>
+        <text x="802" y="206" class="small">verified by FEA</text>
+        <path d="M740 179 H 786" class="arrow" marker-end="url(#ah)"/>
+        <path d="M740 73 H 786" class="arrow" marker-end="url(#ah)"/>
+      </svg>
+    </div>
+    <p class="col" style="color: var(--muted); font-size: 0.92rem;">Small repositories that hand data to each other
+      through plain files and typed component interfaces. Each one answers one question and can be read, tested and
+      run on its own.</p>
+  </section>
+
+  <section class="stack" aria-labelledby="repos">
+    <h2 id="repos">The repositories</h2>
+    <div class="cards">
+      <a class="card c1" href="https://github.com/ignaciofuertecarrasco/TurboAI">
+        <span class="name">TurboAI</span>
+        <span class="q">OpenFOAM CFD of a transonic vane, checked against the wind tunnel, with a small Python API.</span>
+        <span class="num">513 runs</span><span class="lbl">audited: mesh, convergence, mass conservation</span>
+      </a>
+      <a class="card c1" href="https://github.com/ignaciofuertecarrasco/openfoam-viscous-work">
+        <span class="name">openfoam-viscous-work</span>
+        <span class="q">Viscous heating in the rhoSimpleFoam energy equation, added as a small fvOption.</span>
+        <span class="num">r 0.35 → 0.884</span><span class="lbl">recovery factor; theory 0.892</span>
+      </a>
+      <a class="card c1" href="https://github.com/ignaciofuertecarrasco/turboai-surrogates">
+        <span class="name">turboai-surrogates</span>
+        <span class="q">How few CFD runs does a millisecond surrogate need?</span>
+        <span class="num">±0.005 pp</span><span class="lbl">loss error on unseen conditions, calibrated intervals</span>
+      </a>
+      <a class="card c1" href="https://github.com/ignaciofuertecarrasco/turboai-shape-ml">
+        <span class="name">turboai-shape-ml</span>
+        <span class="q">Gaussian processes or a graph network over blade shape? Design checked by CFD.</span>
+        <span class="num">−10.5 % loss</span><span class="lbl">optimised blade, confirmed in OpenFOAM</span>
+      </a>
+      <a class="card c1" href="https://github.com/ignaciofuertecarrasco/turboai-damage">
+        <span class="name">turboai-damage</span>
+        <span class="q">Where does a 0.4 mm defect hurt, and can a model tell without CFD?</span>
+        <span class="num">+35 % loss</span><span class="lbl">from one bump on the rear suction side</span>
+      </a>
+      <a class="card c1" href="https://github.com/ignaciofuertecarrasco/turboai-agent">
+        <span class="name">turboai-agent</span>
+        <span class="q">The toolbox as typed tools for an LLM agent (Model Context Protocol).</span>
+        <span class="num">9 tools</span><span class="lbl">mesh, CFD, heat transfer, surrogates, defects</span>
+      </a>
+      <a class="card c2" href="https://github.com/ignaciofuertecarrasco/vane-thermomech">
+        <span class="name">vane-thermomech</span>
+        <span class="q">CAD → mesh → thermal, static and modal FEA of the cooled vane, CAM, ML data set.</span>
+        <span class="num">110 designs</span><span class="lbl">Sobol sweep, energy balance within 0.65 %</span>
+      </a>
+      <a class="card c3" href="https://github.com/ignaciofuertecarrasco/cax-components">
+        <span class="name">cax-components</span>
+        <span class="q">CFD, FEA and a differentiable surrogate as containerised Tesseract components.</span>
+        <span class="num">2.79 % coolant</span><span class="lbl">least flow meeting the limits, found with gradients, verified by FEA</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="stack" aria-labelledby="map">
+    <h2 id="map">What it demonstrates</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Capability</th><th>Evidence</th><th>Where</th></tr></thead>
+        <tbody>
+          <tr><td>Efficient CAD / CFD / CAM simulations with configurable models, mesh requirements and multiphysics set-ups</td><td>Parametric blade family and cooling layouts; mesh presets with convergence studies (GCI); aerodynamic, aero-thermal and thermo-mechanical set-ups; CFD → FEA coupling with a 1D coolant model</td><td><a class="repo" href="https://github.com/ignaciofuertecarrasco/TurboAI">TurboAI</a><br><a class="repo" href="https://github.com/ignaciofuertecarrasco/vane-thermomech">vane-thermomech</a></td></tr>
+          <tr><td>Simulations delivered to machine-learning teams, and their feedback used</td><td>513 audited CFD runs and a 110-design FEA sweep as HDF5 with a data card, fixed splits and a SHA-256 the models record; surrogate errors traced back to remeshing noise and convergence criteria</td><td><a class="repo" href="https://github.com/ignaciofuertecarrasco/turboai-surrogates">turboai-surrogates</a><br><a class="repo" href="https://github.com/ignaciofuertecarrasco/vane-thermomech">vane-thermomech</a></td></tr>
+          <tr><td>Python libraries that automate legacy solvers; deployment on cloud (VM, Docker) and on-prem</td><td>Drivers for OpenFOAM, gmsh and CalculiX (deck writers, runners, result parsers); three Docker images; the surrogate image built and published to ghcr.io by GitHub Actions; CI with an OpenFOAM job in the official container</td><td><a class="repo" href="https://github.com/ignaciofuertecarrasco/cax-components">cax-components</a><br><a class="repo" href="https://github.com/ignaciofuertecarrasco/TurboAI">TurboAI</a></td></tr>
+          <tr><td>Extending a solver</td><td>Viscous heating added to the rhoSimpleFoam energy equation with a compiled fvOption, needed for wall temperatures: recovery factor 0.35 → 0.884 (theory 0.892)</td><td><a class="repo" href="https://github.com/ignaciofuertecarrasco/openfoam-viscous-work">openfoam-viscous-work</a></td></tr>
+          <tr><td>Fidelity and performance of the solvers</td><td>Validation against wind-tunnel data; closed-form FEA benchmarks (0.45 %, 0.2 %); iterative-error, remeshing-noise and mesh studies; container results equal to host results</td><td><a class="repo" href="https://github.com/ignaciofuertecarrasco/TurboAI">TurboAI</a><br><a class="repo" href="https://github.com/ignaciofuertecarrasco/vane-thermomech">vane-thermomech</a></td></tr>
+          <tr><td>CFD, static, modal and thermal analyses</td><td>Compressible RANS; conduction with temperature-dependent properties; thermal and pressure stress; hot natural frequencies and an interference diagram</td><td><a class="repo" href="https://github.com/ignaciofuertecarrasco/TurboAI">TurboAI</a><br><a class="repo" href="https://github.com/ignaciofuertecarrasco/vane-thermomech">vane-thermomech</a></td></tr>
+          <tr><td>Interoperability across CFD and CAD tools in larger frameworks</td><td>OpenFOAM → arrays → CadQuery STEP → gmsh → CalculiX → HDF5 → JAX; solvers as schema-checked Tesseract components; an MCP tool server for LLM agents</td><td><a class="repo" href="https://github.com/ignaciofuertecarrasco/cax-components">cax-components</a><br><a class="repo" href="https://github.com/ignaciofuertecarrasco/turboai-agent">turboai-agent</a></td></tr>
+          <tr><td>Demo materials and apps that show the value of Physics-AI in engineering workflows</td><td>Live in-browser surrogate demo; gradient-based design through a differentiable component, verified by the FEA container; animations</td><td><a class="repo" href="demo/">live demo</a><br><a class="repo" href="https://github.com/ignaciofuertecarrasco/cax-components">cax-components</a></td></tr>
+          <tr><td>Regimented, reliable engineering processes</td><td>Resumable parallel campaigns with per-case failure capture, input validation before any solve, tests + lint + CI in every repository, versioned data</td><td>all repositories</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="project p1">
+    <div class="project-head">
+      <p class="eyebrow">01 · TurboAI family</p>
+      <h2>Validated CFD of a transonic turbine vane, and what it feeds</h2>
+    </div>
+    <div class="hero-fig">
+      <figure><img src="img/hero_mach.png" alt="Mach number field of the LS-89 cascade at exit Mach 1.02" loading="lazy"><figcaption>OpenFOAM RANS of the LS-89 at exit Mach 1.02 (white line: sonic).</figcaption></figure>
+      <div class="stack">
+        <p>A periodic gmsh mesher with a y⁺ ≈ 1 boundary layer, OpenFOAM case templates driven from Python and
+          resumable campaigns produce the data; Gaussian processes, POD, MLP ensembles and a PhysicsNeMo
+          MeshGraphNet learn it. Designs proposed by a surrogate are re-run in CFD before any claim is made.</p>
+        <div class="facts">
+          <div class="fact"><span class="num">Mach 0.84 / 1.02</span><span class="lbl">validated against VKI measurements, two meshes</span></div>
+          <div class="fact"><span class="num">0.05 pp</span><span class="lbl">iterative error of the loss; remeshing noise 0.06 pp</span></div>
+          <div class="fact"><span class="num">~20 runs</span><span class="lbl">with active learning, for the accuracy random sampling reaches with ~50</span></div>
+          <div class="fact"><span class="num">80 ms</span><span class="lbl">per defect position with the hybrid model, instead of a CFD run</span></div>
+        </div>
+      </div>
+    </div>
+    <figure><img src="img/validation.png" alt="Isentropic Mach number along the blade, CFD against the VKI experiment" loading="lazy"><figcaption>Blade loading against the wind tunnel at subsonic and transonic exit conditions, coarse and fine meshes.</figcaption></figure>
+    <div class="pair">
+      <figure><img src="img/viscous_work.png" alt="Adiabatic wall temperature and recovery factor with and without the viscous work" loading="lazy"><figcaption>rhoSimpleFoam's energy equation does not include viscous heating. Adding it with a small fvOption brings the recovery factor from 0.35 to 0.884 (theory 0.892) and raises the heat load by 26 %.</figcaption></figure>
+      <figure><img src="img/defect_map.png" alt="Loss change caused by a 0.4 mm bump or dent along the blade surface" loading="lazy"><figcaption>Damage-tolerance map from 48 CFD runs: the pressure side tolerates defects, the rear suction side does not.</figcaption></figure>
+    </div>
+    <div class="pair">
+      <figure><img src="img/defect_hybrid.png" alt="Hybrid surrogate prediction of the damage map against CFD" loading="lazy"><figcaption>The same map without CFD: nominal Gaussian processes plus a graph network on the blade surface; r = 0.70 against CFD where a linear sensitivity shows none.</figcaption></figure>
+      <figure><img src="img/design.png" alt="Optimised blade shape and loading against the baseline" loading="lazy"><figcaption>Minimum-loss blade at fixed exit angle and mass flow: 4.80 % → 4.29 % in a new CFD run (surrogate: 4.27 %).</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="project p2">
+    <div class="project-head">
+      <p class="eyebrow">02 · vane-thermomech</p>
+      <h2>From the CFD table to CAD, FEA and CAM of the cooled vane</h2>
+    </div>
+    <figure><img src="img/vane_fields.png" alt="Metal temperature, von Mises stress and mid-span section of the cooled vane" loading="lazy"><figcaption>Baseline design: metal temperature on the hot-gas surface, and temperature and von Mises stress at mid-span. Seven passages from 3.0 to 1.1 mm, 3 % coolant; the trailing edge behind the last passage stays near the gas temperature.</figcaption></figure>
+    <div class="facts">
+      <div class="fact"><span class="num">0.45 %</span><span class="lbl">hoop thermal-stress error vs the exact thick-cylinder solution</span></div>
+      <div class="fact"><span class="num">&lt; 0.2 %</span><span class="lbl">first bending frequency vs beam theory</span></div>
+      <div class="fact"><span class="num">≤ 0.6 %</span><span class="lbl">difference of every output between the sweep mesh (88k nodes) and the finest (194k)</span></div>
+      <div class="fact"><span class="num">110 designs</span><span class="lbl">Sobol sweep, HDF5 data set with a data card and SHA-256</span></div>
+    </div>
+    <figure><img src="img/sweep.png" alt="Design sweep: peak and mean temperature against coolant flow, and interference diagram" loading="lazy"><figcaption>The trailing edge sets the peak temperature; coolant lowers the bulk temperature but raises the stress; the vane modes are crossed by rotor passing only at low speed.</figcaption></figure>
+    <div class="pair">
+      <figure><img src="img/verification.png" alt="Closed-form verification of the CalculiX set-up" loading="lazy"><figcaption>Closed-form verification: conduction and thermal stress in a thick cylinder, cantilever frequencies.</figcaption></figure>
+      <figure><img src="img/cam.png" alt="Tool path and drilling positions, and form error of the program" loading="lazy"><figcaption>CAM: 141 G1 moves at 5 µm chordal tolerance, gouge check, G83 drilling grouped by passage diameter.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="project p3">
+    <div class="project-head">
+      <p class="eyebrow">03 · cax-components</p>
+      <h2>The solvers as Tesseract components: containerised, typed, differentiable where it pays</h2>
+    </div>
+    <div class="col stack">
+      <p>OpenFOAM, CalculiX and a JAX Gaussian-process surrogate are packaged with tesseract-core. Pipelines exchange
+        arrays only, so a component can move between a laptop, a cloud VM and an HPC node without code changes.</p>
+      <ul class="plain">
+        <li><b>CFD → FEA across containers.</b> OpenFOAM runs the cascade at 10 bar and 1600 K inside one container and hands its hot-gas table, as arrays, to the CalculiX container: mean metal temperature 1153.5 K, against 1153.6 K with the table computed outside Docker, in 11 minutes end to end.</li>
+        <li><b>Gradient-based design.</b> SLSQP minimises the coolant flow with exact gradients through the surrogate component (<code>jax.grad</code> through its VJP endpoint) under temperature (mean + 2σ), stress, coolant-Mach and manufacturing limits. From 5 to 9 passages the required coolant falls from 3.56 % to 2.79 % of the main flow; every optimum was re-analysed by the FEA container and met the 1150 K limit, within 1.3 K of the prediction.</li>
+        <li><b>Gradient check.</b> Automatic differentiation through the component matches finite differences.</li>
+        <li><b>Published image.</b> GitHub Actions builds the surrogate component on a cloud runner, checks it and pushes it to the GitHub Container Registry: <code>docker pull ghcr.io/ignaciofuertecarrasco/vane-surrogate</code>.</li>
+      </ul>
+    </div>
+    <div class="pair">
+      <figure><img src="img/surrogate.png" alt="Surrogate predictions against FEA on 20 held-out designs" loading="lazy"><figcaption>Surrogate vs CalculiX on 20 held-out designs: mean temperature within 0.96 K (R² 0.999), stress within 9 MPa.</figcaption></figure>
+      <figure><img src="img/optimise.png" alt="Least coolant per passage count and FEA verification of each optimum" loading="lazy"><figcaption>Least coolant per passage count (left) and each optimum re-analysed in the FEA container (right).</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="stack">
+    <h2>Things I learned along the way</h2>
+    <div class="col">
+      <div class="finding"><span class="tool">OpenFOAM</span><div><b>Viscous heating matters for wall temperatures.</b> rhoSimpleFoam leaves it out, which is fine for pressures and losses, but the adiabatic wall temperature came out up to 150 K lower. A small compiled fvOption adds it back.</div></div>
+      <div class="finding"><span class="tool">gmsh · CalculiX</span><div><b>Curved quadratic elements and meaningless stresses.</b> Snapping mid-edge nodes to the CAD on small passages produced nodal stresses of tens of GPa with no solver warning. Straight-sided elements plus a Jacobian check fixed it.</div></div>
+      <div class="finding"><span class="tool">FEA set-up</span><div><b>The support can create the stress.</b> Clamping the hub in-plane adds a spurious E·α·ΔT ≈ 2 GPa near the root; a thermally free 3-2-1 support removes it.</div></div>
+      <div class="finding"><span class="tool">Design physics</span><div><b>Radial passages cannot cool the trailing edge.</b> Across the whole sweep the peak temperature stays at the uncooled trailing edge; the design study therefore targets the bulk temperature, which explains why real vanes eject coolant there.</div></div>
+      <div class="finding"><span class="tool">gmsh · OpenFOAM</span><div><b>A 0.09 mm step that folded the boundary-layer mesh.</b> A local deviation that did not vanish at the shared leading edge; found by locating the negative-volume cell, fixed in the geometry generator.</div></div>
+    </div>
+  </section>
+
+  <section class="stack col">
+    <h2>Run it</h2>
+    <p>Each repository has a README with the reproduction commands, a <code>pytest</code> suite and a CI workflow.
+      OpenFOAM and CalculiX run natively on Ubuntu or WSL2, or inside the component images:
+      <code>bash scripts/build.sh</code>, then <code>tesseract run vane-fea apply '{"inputs": {}}'</code>.</p>
+    <div class="contact">
+      <span>Ignacio Fuerte Carrasco</span>
+      <span>ignaciofuertecarrasco@gmail.com</span>
+      <span>linkedin.com/in/ignacio-fuerte-carrasco-046b66184</span>
+    </div>
+  </section>
+</main>
+</body>
+</html>
