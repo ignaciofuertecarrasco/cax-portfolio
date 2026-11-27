@@ -238,6 +238,11 @@ ul.plain { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; }
         <span class="q">CFD, FEA and a differentiable surrogate as containerised Tesseract components.</span>
         <span class="num">2.79 % coolant</span><span class="lbl">least flow meeting the limits, found with gradients, verified by FEA</span>
       </a>
+      <a class="card c2" href="https://github.com/ignaciofuertecarrasco/vane-incidence">
+        <span class="name">vane-incidence</span>
+        <span class="q">What ±20° of off-design incidence does to loss, heat transfer and metal temperature, and to a surrogate.</span>
+        <span class="num">+18 K</span><span class="lbl">local metal temperature at +20°, while the loss barely moves</span>
+      </a>
     </div>
   </section>
 
@@ -310,9 +315,24 @@ ul.plain { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; }
     </div>
   </section>
 
+  <section class="project p2">
+    <div class="project-head">
+      <p class="eyebrow">03 · vane-incidence</p>
+      <h2>When the flow does not arrive at the design angle</h2>
+    </div>
+    <p class="col">The vane from -20° to +20° of incidence, through the same CFD, heat-transfer and FEA chain. The loss
+      changes by less than 0.07 points, but the stagnation point moves 5.5 mm, the front of the pressure side picks up
+      about a third more heat transfer at +20° and runs up to 18 K hotter. A Gaussian process trained on ±10° gets the
+      loss right at ±20° but not the leading-edge loading.</p>
+    <div class="pair">
+      <figure><img src="img/incidence_aero.png" alt="Loss, stagnation point and loading error against the inlet angle" loading="lazy"><figcaption>Loss, stagnation point and surrogate loading error against the inlet angle (grey: the surrogate's training range).</figcaption></figure>
+      <figure><img src="img/incidence_metal.png" alt="Metal temperature at design incidence and its change at plus and minus 20 degrees" loading="lazy"><figcaption>Metal temperature at mid-span at design incidence, and its change at -20° and +20°.</figcaption></figure>
+    </div>
+  </section>
+
   <section class="project p3">
     <div class="project-head">
-      <p class="eyebrow">03 · cax-components</p>
+      <p class="eyebrow">04 · cax-components</p>
       <h2>The solvers as Tesseract components: containerised, typed, differentiable where it pays</h2>
     </div>
     <div class="col stack">
