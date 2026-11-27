@@ -243,6 +243,11 @@ ul.plain { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; }
         <span class="q">What ±20° of off-design incidence does to loss, heat transfer and metal temperature, and to a surrogate.</span>
         <span class="num">+18 K</span><span class="lbl">local metal temperature at +20°, while the loss barely moves</span>
       </a>
+      <a class="card c1" href="https://github.com/ignaciofuertecarrasco/turboai-neural-operator">
+        <span class="name">turboai-neural-operator</span>
+        <span class="q">Can a neural operator learn the whole flow field from the blade geometry alone?</span>
+        <span class="num">2.5 %</span><span class="lbl">error of the Mach field on unseen blades (PhysicsNeMo FNO)</span>
+      </a>
     </div>
   </section>
 
@@ -294,6 +299,14 @@ ul.plain { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; }
       <figure><img src="img/defect_hybrid.png" alt="Hybrid surrogate prediction of the damage map against CFD" loading="lazy"><figcaption>The same map without CFD: nominal Gaussian processes plus a graph network on the blade surface; r = 0.70 against CFD where a linear sensitivity shows none.</figcaption></figure>
       <figure><img src="img/design.png" alt="Optimised blade shape and loading against the baseline" loading="lazy"><figcaption>Minimum-loss blade at fixed exit angle and mass flow: 4.80 % → 4.29 % in a new CFD run (surrogate: 4.27 %).</figcaption></figure>
     </div>
+  </section>
+
+  <section class="project p1">
+    <p class="col"><b>A neural operator for the whole field.</b> A PhysicsNeMo Fourier neural operator reads only the
+      blade geometry (signed distance) and predicts the Mach, pressure and velocity fields: 2.5 % error on unseen blades
+      and 2.9 % on blades with local bumps, two to four times more accurate than a POD-GP. It still misses the small
+      shock that a bump can create on the rear suction side.</p>
+    <figure><img src="img/operator_fields.png" alt="CFD, neural operator prediction and errors for two blades" loading="lazy"><figcaption>CFD, neural operator and errors on an unseen blade of the family (top) and on a blade with a local bump (bottom).</figcaption></figure>
   </section>
 
   <section class="project p2">
