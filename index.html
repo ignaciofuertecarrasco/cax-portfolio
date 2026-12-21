@@ -94,7 +94,7 @@ td .repo, td a.repo { font-family: var(--font-mono); font-size: 0.8rem; white-sp
 .p2 .fact { border-top-color: var(--cool); }
 .p3 .fact { border-top-color: var(--ink); }
 figure { margin: 0; display: grid; gap: 8px; min-width: 0; }
-figure img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
+figure img, figure video { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; background: #fff; display: block; }
 figcaption { font-size: 0.85rem; color: var(--muted); }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .pair > * { min-width: 0; }
@@ -182,6 +182,39 @@ ul.plain { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; }
         <path d="M740 73 H 786" class="arrow" marker-end="url(#ah)"/>
       </svg>
     </div>
+  </section>
+
+  <section class="stack" aria-labelledby="gallery">
+    <h2 id="gallery">From the series</h2>
+    <p class="col" style="color: var(--muted);">A few pictures from the projects that will be published in the coming
+      weeks, each with its code and the story behind it.</p>
+    <figure style="max-width: 620px; width: 100%; justify-self: center;">
+      <video src="img/mach_sweep.mp4" autoplay muted loop playsinline preload="metadata"
+             aria-label="Mach number field of the cascade as the exit Mach number rises"></video>
+      <figcaption>The flow through the cascade as the exit Mach number rises: the supersonic region and the shock grow
+        on the suction side (OpenFOAM).</figcaption>
+    </figure>
+    <div class="pair">
+      <figure><img src="img/graph.png" alt="The CFD mesh as a graph of nodes and edges, coloured by Mach number" loading="lazy">
+        <figcaption>The CFD mesh as a graph, the input of a graph neural network.</figcaption></figure>
+      <figure><img src="img/defect_mechanism.png" alt="Blade loading and Mach field with and without a small bump" loading="lazy">
+        <figcaption>What a small bump on the blade does to the flow.</figcaption></figure>
+    </div>
+    <figure><img src="img/vane_fields.png" alt="Metal temperature and stress of the cooled vane" loading="lazy">
+      <figcaption>The cooled vane in FEA: metal temperature on the hot-gas surface, and temperature and stress at
+        mid-span (CalculiX).</figcaption></figure>
+    <figure><img src="img/modes.png" alt="Three natural vibration modes of the vane" loading="lazy">
+      <figcaption>Natural vibration modes of the hot vane.</figcaption></figure>
+    <figure><img src="img/operator_fields.png" alt="Flow field predicted by a neural operator against CFD" loading="lazy">
+      <figcaption>A neural operator that predicts the whole flow field from the blade geometry, against CFD.</figcaption></figure>
+    <div class="pair">
+      <figure><img src="img/incidence_sweep.gif" alt="Mach number field as the inlet angle sweeps from -20 to +20 degrees" loading="lazy">
+        <figcaption>The flow when it does not arrive at the design angle: from −20° to +20° of incidence.</figcaption></figure>
+      <figure><img src="img/cam.png" alt="Machining tool path around the vane section and drilled passages" loading="lazy">
+        <figcaption>From the design to the machine: tool path and drilled cooling passages (G-code).</figcaption></figure>
+    </div>
+    <figure><img src="img/mesh.png" alt="Coarse and fine meshes of the passage with close-ups of the leading and trailing edges" loading="lazy">
+      <figcaption>Two of the meshes of the blade passage, with the boundary layer resolved down to the wall.</figcaption></figure>
   </section>
 
   <section class="stack col">
