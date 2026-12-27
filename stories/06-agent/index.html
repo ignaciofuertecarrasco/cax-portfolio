@@ -929,7 +929,7 @@ boot({
         L.forEach(([n, s, k], i) => withA(c, smooth(at(t, .4 + i * .17, .4)), () => { const y = Y + i * dy, x = X + (1 - out3(at(t, .4 + i * .17, .5))) * 40; c.fillStyle = "rgba(20,32,52,.9)"; rrect(c, x, y, W, dy - 12, 12); c.fill();
           txt(c, n, x + 26, y + dy * .5 + fs(4), {size: fs(28), f: MONO}); txt(c, s, x + W - fs(110), y + dy * .5 + fs(4), {size: fs(27), al: "right", c: C.mut}); txt(c, k, x + W - 24, y + dy * .5 + fs(5), {size: fs(30), w: 600, al: "right", c: k === "ms" ? "#9cc6f0" : k === "s" ? C.fg : C.amber}); }));
       }},
-    {dur: 4.2, end: 1, head: "turboai-agent, an MCP server", cap: "Each tool gives its valid range and its cost in the description.", p: {cx: 32, cy: 30, mm: 96, el: 42, az: -6, h: 24, fy: 960, relief: 24, fog: 1, tr: .6, low: .55},
+    {dur: 4.2, end: 1, head: "turboai-agent, an MCP server", cap: "Python server that calls OpenFOAM and the surrogates.", p: {cx: 32, cy: 30, mm: 96, el: 42, az: -6, h: 24, fy: 960, relief: 24, fog: 1, tr: .6, low: .55},
       draw(c, t) { endCard(c, t, [["9", "tools, for any MCP client"], ["4.972 %", "loss from the surrogate, 68 ms"], ["4.975 %", "loss from OpenFOAM, 74 s"]]); }},
   ],
 });
