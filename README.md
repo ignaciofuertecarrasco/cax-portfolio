@@ -21,6 +21,7 @@ one public turbine vane (the VKI LS-89) through the whole CAX chain.**
 | `index.html` | the overview page (static HTML, no build step) |
 | `img/` | figures shown on the page, copied from the project repositories |
 | `demo/` | live demo: the Gaussian-process surrogate of [turboai-surrogates](https://github.com/ignaciofuertecarrasco/turboai-surrogates) running in the browser |
+| `stories/` | one interactive page per project (WebGL, self-contained), with the data of its repository |
 | `assets/` | banner and social-preview images |
 
 Published with GitHub Pages from the `main` branch.
