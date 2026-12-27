@@ -93,7 +93,7 @@ td .repo, td a.repo { font-family: var(--font-mono); font-size: 0.8rem; white-sp
 .p1 .fact { border-top-color: var(--hot); }
 .p2 .fact { border-top-color: var(--cool); }
 .p3 .fact { border-top-color: var(--ink); }
-figure { margin: 0; display: grid; gap: 8px; min-width: 0; }
+figure { margin: 0; display: grid; gap: 8px; min-width: 0; align-content: start; }
 figure img, figure video { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; background: #fff; display: block; }
 figcaption { font-size: 0.85rem; color: var(--muted); }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -151,7 +151,8 @@ ul.plain { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; }
 
         <text x="250" y="22" class="tag t2">VANE-THERMOMECH</text>
         <path d="M200 73 H 246" class="arrow" marker-end="url(#ah)"/>
-        <text x="206" y="66" class="small">T_aw, h, p</text>
+        <text x="223" y="51" class="small" text-anchor="middle">T_aw,</text>
+        <text x="223" y="66" class="small" text-anchor="middle">h, p</text>
         <rect x="250" y="34" width="130" height="78" rx="5" class="box cool"/>
         <text x="262" y="60" font-weight="600" font-size="14">CAD</text>
         <text x="262" y="80" class="small">CadQuery → STEP</text>
@@ -191,9 +192,8 @@ ul.plain { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; }
         <path d="M740 73 H 786" class="arrow" marker-end="url(#ah)"/>
       </svg>
     </div>
-    <p class="col" style="color: var(--muted); font-size: 0.92rem;">Small repositories that hand data to each other
-      through plain files and typed component interfaces. Each one answers one question and can be read, tested and
-      run on its own.</p>
+    <p class="col" style="color: var(--muted); font-size: 0.92rem;">Small repositories that exchange data through
+      plain files and typed component interfaces. Each one can be read, tested and run on its own.</p>
     <div class="pair">
       <figure>
         <video src="img/mach_sweep.mp4" autoplay muted loop playsinline preload="metadata"
@@ -202,8 +202,7 @@ ul.plain { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; }
           suction side.</figcaption>
       </figure>
       <figure><img src="img/graph.png" alt="The CFD mesh as a graph of nodes and edges, coloured by Mach number" loading="lazy">
-        <figcaption>The same mesh as a graph, the input of the MeshGraphNet: the geometry enters through the mesh
-          itself.</figcaption></figure>
+        <figcaption>The CFD mesh as a graph, the input of the MeshGraphNet.</figcaption></figure>
     </div>
   </section>
 
@@ -222,22 +221,22 @@ ul.plain { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; }
       </a>
       <a class="card c1" href="https://github.com/ignaciofuertecarrasco/turboai-surrogates">
         <span class="name">turboai-surrogates</span>
-        <span class="q">How few CFD runs does a millisecond surrogate need?</span>
+        <span class="q">Gaussian-process surrogates over the operating range, active learning, web demo.</span>
         <span class="num">±0.005 pp</span><span class="lbl">loss error against the coarse-mesh CFD it learns from, calibrated intervals</span>
       </a>
       <a class="card c1" href="https://github.com/ignaciofuertecarrasco/turboai-shape-ml">
         <span class="name">turboai-shape-ml</span>
-        <span class="q">Gaussian processes or a graph network over blade shape? Design checked by CFD.</span>
+        <span class="q">Surrogates over the blade shape (Gaussian processes, MeshGraphNet), shape optimisation and inverse design.</span>
         <span class="num">−10 % / +20 %</span><span class="lbl">loss of the optimised blade at its design point / near choking, both by CFD</span>
       </a>
       <a class="card c1" href="https://github.com/ignaciofuertecarrasco/turboai-damage">
         <span class="name">turboai-damage</span>
-        <span class="q">Where does a 0.4 mm defect hurt, and can a model tell without CFD?</span>
+        <span class="q">Effect of a 0.4 mm bump or dent on the loss: CFD map and hybrid surrogate.</span>
         <span class="num">+35 % loss</span><span class="lbl">from one bump on the rear suction side</span>
       </a>
       <a class="card c1" href="https://github.com/ignaciofuertecarrasco/turboai-agent">
         <span class="name">turboai-agent</span>
-        <span class="q">The toolbox as typed tools for an LLM agent (Model Context Protocol).</span>
+        <span class="q">MCP server with the CFD and surrogate tools for an LLM agent.</span>
         <span class="num">9 tools</span><span class="lbl">mesh, CFD, heat transfer, surrogates, defects</span>
       </a>
       <a class="card c2" href="https://github.com/ignaciofuertecarrasco/vane-thermomech">
@@ -252,17 +251,17 @@ ul.plain { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; }
       </a>
       <a class="card c2" href="https://github.com/ignaciofuertecarrasco/vane-incidence">
         <span class="name">vane-incidence</span>
-        <span class="q">What ±20° of off-design incidence does to loss, heat transfer and metal temperature, and to a surrogate.</span>
-        <span class="num">+18 K</span><span class="lbl">local metal temperature at +20°, while the loss barely moves</span>
+        <span class="q">Loss, heat transfer and metal temperature at inlet angles from −20° to +20°.</span>
+        <span class="num">+18 K</span><span class="lbl">local metal temperature at +20°; the loss changes by less than 0.07 points</span>
       </a>
       <a class="card c1" href="https://github.com/ignaciofuertecarrasco/turboai-neural-operator">
         <span class="name">turboai-neural-operator</span>
-        <span class="q">Can a neural operator learn the whole flow field from the blade geometry alone?</span>
+        <span class="q">Fourier neural operator that predicts the flow field around the vane.</span>
         <span class="num">2.5 %</span><span class="lbl">error of the Mach field on unseen blades (PhysicsNeMo FNO)</span>
       </a>
       <a class="card c1" href="https://github.com/ignaciofuertecarrasco/turboai-multifidelity">
         <span class="name">turboai-multifidelity</span>
-        <span class="q">Many coarse-mesh runs and a few fine-mesh runs: how few fine runs are enough?</span>
+        <span class="q">Co-kriging with many coarse-mesh runs and a few fine-mesh runs, cost study.</span>
         <span class="num">4 runs</span><span class="lbl">of the fine mesh bring the loss error to 0.04 points (co-kriging)</span>
       </a>
     </div>
@@ -282,7 +281,7 @@ ul.plain { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; }
           <tr><td>CFD, static, modal and thermal analyses</td><td>Compressible RANS; conduction with temperature-dependent properties; thermal and pressure stress; hot natural frequencies and an interference diagram</td><td><a class="repo" href="https://github.com/ignaciofuertecarrasco/TurboAI">TurboAI</a><br><a class="repo" href="https://github.com/ignaciofuertecarrasco/vane-thermomech">vane-thermomech</a></td></tr>
           <tr><td>Interoperability across CFD and CAD tools in larger frameworks</td><td>OpenFOAM → arrays → CadQuery STEP → gmsh → CalculiX → HDF5 → JAX; solvers as schema-checked Tesseract components; an MCP tool server for LLM agents</td><td><a class="repo" href="https://github.com/ignaciofuertecarrasco/cax-components">cax-components</a><br><a class="repo" href="https://github.com/ignaciofuertecarrasco/turboai-agent">turboai-agent</a></td></tr>
           <tr><td>Demo materials and apps that show the value of Physics-AI in engineering workflows</td><td>Live in-browser surrogate demo; gradient-based design through a differentiable component, verified by the FEA container; animations</td><td><a class="repo" href="demo/">live demo</a><br><a class="repo" href="https://github.com/ignaciofuertecarrasco/cax-components">cax-components</a></td></tr>
-          <tr><td>Cost-aware modelling: when cheap simulations pay off</td><td>Multi-fidelity Gaussian processes (co-kriging) with a cost study that counts every run: half the cost for the same accuracy with a small budget, no gain with a large one</td><td><a class="repo" href="https://github.com/ignaciofuertecarrasco/turboai-multifidelity">turboai-multifidelity</a></td></tr>
+          <tr><td>Cost-aware modelling with coarse and fine meshes</td><td>Multi-fidelity Gaussian processes (co-kriging) with a cost study that counts every run: half the cost for the same accuracy with a small budget, no gain with a large one</td><td><a class="repo" href="https://github.com/ignaciofuertecarrasco/turboai-multifidelity">turboai-multifidelity</a></td></tr>
           <tr><td>Regimented, reliable engineering processes</td><td>Resumable parallel campaigns with per-case failure capture, input validation before any solve, tests + lint + CI in every repository, versioned data</td><td>all repositories</td></tr>
         </tbody>
       </table>
@@ -292,14 +291,14 @@ ul.plain { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; }
   <section class="project p1">
     <div class="project-head">
       <p class="eyebrow">01 · TurboAI family</p>
-      <h2>Validated CFD of a transonic turbine vane, and what it feeds</h2>
+      <h2>Validated CFD of a transonic turbine vane and the surrogates trained on it</h2>
     </div>
     <div class="hero-fig">
       <figure><img src="img/hero_mach.png" alt="Mach number field of the LS-89 cascade at exit Mach 1.02" loading="lazy"><figcaption>OpenFOAM RANS of the LS-89 at exit Mach 1.02 (white line: sonic).</figcaption></figure>
       <div class="stack">
         <p>A periodic gmsh mesher with a y⁺ ≈ 1 boundary layer, OpenFOAM case templates driven from Python and
           resumable campaigns produce the data; Gaussian processes, POD, MLP ensembles and a PhysicsNeMo
-          MeshGraphNet learn it. Designs proposed by a surrogate are re-run in CFD before any claim is made.</p>
+          MeshGraphNet are trained on it. The designs proposed by a surrogate were run again in CFD.</p>
         <div class="facts">
           <div class="fact"><span class="num">Mach 0.84 / 1.02</span><span class="lbl">validated against VKI measurements; grid convergence on three meshes</span></div>
           <div class="fact"><span class="num">0.05 pp</span><span class="lbl">iterative error of the loss; remeshing noise 0.06 pp</span></div>
@@ -311,38 +310,39 @@ ul.plain { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; }
     <figure><img src="img/validation.png" alt="Isentropic Mach number along the blade, CFD against the VKI experiment" loading="lazy"><figcaption>Blade loading against the wind tunnel at subsonic and transonic exit conditions, coarse and fine meshes.</figcaption></figure>
     <div class="pair">
       <figure><img src="img/viscous_work.png" alt="Adiabatic wall temperature and recovery factor with and without the viscous work" loading="lazy"><figcaption>rhoSimpleFoam's energy equation does not include viscous heating. Adding it with a small fvOption brings the recovery factor from 0.35 to 0.884 (theory 0.892) and raises the heat load by 26 %.</figcaption></figure>
-      <figure><img src="img/defect_map.png" alt="Loss change caused by a 0.4 mm bump or dent along the blade surface" loading="lazy"><figcaption>Damage-tolerance map from 48 CFD runs: the pressure side tolerates defects, the rear suction side does not.</figcaption></figure>
+      <figure><img src="img/defect_map.png" alt="Loss change caused by a 0.4 mm bump or dent along the blade surface" loading="lazy"><figcaption>Damage-tolerance map from 48 CFD runs. A 0.4 mm bump adds up to 1.7 points of loss on the rear suction side; on almost all of the pressure side the change is below 0.15 points.</figcaption></figure>
     </div>
     <div class="pair">
-      <figure><img src="img/defect_hybrid.png" alt="Hybrid surrogate prediction of the damage map against CFD" loading="lazy"><figcaption>The same map without CFD: nominal Gaussian processes plus a graph network on the blade surface; r = 0.70 against CFD where a linear sensitivity shows none.</figcaption></figure>
+      <figure><img src="img/defect_hybrid.png" alt="Hybrid surrogate prediction of the damage map against CFD" loading="lazy"><figcaption>The same map from the hybrid surrogate, Gaussian processes for the nominal blade plus a graph network on its surface: r = 0.70 against CFD. It underestimates the largest peak.</figcaption></figure>
       <figure><img src="img/design.png" alt="Optimised blade shape and loading against the baseline" loading="lazy"><figcaption>Minimum-loss blade at fixed exit angle and mass flow: 4.80 % → 4.29 % in a new CFD run (surrogate: 4.27 %).</figcaption></figure>
     </div>
     <div class="pair">
-      <figure><img src="img/robustness.png" alt="Loss of the baseline and optimised blades at five operating points on two meshes" loading="lazy"><figcaption>Checked again on a finer mesh and off-design: the gain holds at lower Mach number and at ±10° of incidence, but near choking the optimised blade loses 20 % more. An optimum at one point is not yet a better blade.</figcaption></figure>
+      <figure><img src="img/robustness.png" alt="Loss of the baseline and optimised blades at five operating points on two meshes" loading="lazy"><figcaption>The two blades on a finer mesh and off-design. The optimised blade keeps about 10 % less loss at exit Mach 0.80 and at ±10° of incidence; at exit Mach 1.00, near choking, it has 20 % more loss than the LS-89.</figcaption></figure>
       <figure><img src="img/mesh_study.png" alt="Loss, exit angle and mass flow on three meshes for the two validation points" loading="lazy"><figcaption>Grid convergence on three meshes: exit angle and mass flow converge; the transonic loss agrees to 0.01 points between the two finest meshes.</figcaption></figure>
     </div>
   </section>
 
   <section class="project p1">
-    <p class="col"><b>A neural operator for the whole field.</b> A PhysicsNeMo Fourier neural operator reads only the
-      blade geometry (signed distance) and predicts the Mach, pressure and velocity fields: 2.5 % error on unseen blades
-      and 2.9 % on blades with local bumps, two to four times more accurate than a POD-GP. It still misses the small
-      shock that a bump can create on the rear suction side.</p>
+    <p class="col"><b>Neural operator for the flow field.</b> A PhysicsNeMo Fourier neural operator takes the signed
+      distance to the blade, the exit Mach number and the inlet angle, and predicts the Mach, pressure and velocity
+      fields. The error of the Mach field is 2.5 % on unseen blades and 2.9 % on blades with local bumps, about half
+      that of a POD-GP. It does not predict the small shock that a bump can create on the rear suction side.</p>
     <figure><img src="img/operator_fields.png" alt="CFD, neural operator prediction and errors for two blades" loading="lazy"><figcaption>CFD, neural operator and errors on an unseen blade of the family (top) and on a blade with a local bump (bottom).</figcaption></figure>
   </section>
 
   <section class="project p1">
-    <p class="col"><b>Many cheap runs, a few expensive ones.</b> The data sets use a coarse mesh, eight times cheaper per
-      run. 56 runs repeated on the fine mesh show that it overestimates the loss by 0.13 to 0.47 points, forty times the
-      surrogate's own error. Co-kriging corrects it with four fine runs (0.04 points); counting every run, that is half
-      the cost of fine runs alone with a small budget, and no gain with a large one.</p>
-    <figure><img src="img/multifidelity.png" alt="Loss error against total solver cost, and the correction mode" loading="lazy"><figcaption>Accuracy for the money: loss error against the total solver cost in fine-run equivalents, coarse runs included.</figcaption></figure>
+    <p class="col"><b>Coarse and fine meshes together.</b> The data sets use a coarse mesh, eight times cheaper per
+      run. 56 runs repeated on the fine mesh show that it overestimates the loss by 0.13 to 0.47 points, on average
+      about forty times the error of the surrogate. Co-kriging with four fine runs brings the error down to 0.04
+      points. With the coarse runs counted, that costs about half as much as fine runs alone when the budget is small;
+      with a large budget there is no gain.</p>
+    <figure><img src="img/multifidelity.png" alt="Loss error against total solver cost, and the correction mode" loading="lazy"><figcaption>Loss error against the total solver cost in fine-run equivalents, coarse runs included.</figcaption></figure>
   </section>
 
   <section class="project p2">
     <div class="project-head">
       <p class="eyebrow">02 · vane-thermomech</p>
-      <h2>From the CFD table to CAD, FEA and CAM of the cooled vane</h2>
+      <h2>CAD, FEA and CAM of the cooled vane</h2>
     </div>
     <figure><img src="img/vane_fields.png" alt="Metal temperature, von Mises stress and mid-span section of the cooled vane" loading="lazy"><figcaption>Baseline design: metal temperature on the hot-gas surface, and temperature and von Mises stress at mid-span. Seven passages from 3.0 to 1.1 mm, 3 % coolant; the trailing edge behind the last passage stays near the gas temperature.</figcaption></figure>
     <div class="facts">
@@ -362,7 +362,7 @@ ul.plain { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; }
   <section class="project p2">
     <div class="project-head">
       <p class="eyebrow">03 · vane-incidence</p>
-      <h2>When the flow does not arrive at the design angle</h2>
+      <h2>Inlet angles from −20° to +20°</h2>
     </div>
     <p class="col">The vane from -20° to +20° of incidence, through the same CFD, heat-transfer and FEA chain. The loss
       changes by less than 0.07 points, but the stagnation point moves 5.5 mm, the front of the pressure side picks up
@@ -378,10 +378,10 @@ ul.plain { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; }
   <section class="project p3">
     <div class="project-head">
       <p class="eyebrow">04 · cax-components</p>
-      <h2>The solvers as Tesseract components: containerised, typed, differentiable where it pays</h2>
+      <h2>OpenFOAM, CalculiX and a JAX surrogate as Tesseract components</h2>
     </div>
     <div class="col stack">
-      <p>OpenFOAM, CalculiX and a JAX Gaussian-process surrogate are packaged with tesseract-core. Pipelines exchange
+      <p>Each one is a Docker image with typed inputs and outputs, built with tesseract-core. Pipelines exchange
         arrays only, so a component can move between a laptop, a cloud VM and an HPC node without code changes.</p>
       <ul class="plain">
         <li><b>CFD → FEA across containers.</b> OpenFOAM runs the cascade at 10 bar and 1600 K inside one container and hands its hot-gas table, as arrays, to the CalculiX container: mean metal temperature 1153.5 K, against 1153.6 K with the table computed outside Docker, in 11 minutes end to end.</li>
@@ -401,8 +401,8 @@ ul.plain { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; }
     <div class="col">
       <div class="finding"><span class="tool">OpenFOAM</span><div><b>Viscous heating matters for wall temperatures.</b> rhoSimpleFoam leaves it out, which is fine for pressures and losses, but the adiabatic wall temperature came out up to 150 K lower. A small compiled fvOption adds it back.</div></div>
       <div class="finding"><span class="tool">gmsh · CalculiX</span><div><b>Curved quadratic elements and meaningless stresses.</b> Snapping mid-edge nodes to the CAD on small passages produced nodal stresses of tens of GPa with no solver warning. Straight-sided elements plus a Jacobian check fixed it.</div></div>
-      <div class="finding"><span class="tool">FEA set-up</span><div><b>The support can create the stress.</b> Clamping the hub in-plane adds a spurious E·α·ΔT ≈ 2 GPa near the root; a thermally free 3-2-1 support removes it.</div></div>
-      <div class="finding"><span class="tool">Design physics</span><div><b>Radial passages cannot cool the trailing edge.</b> Across the whole sweep the peak temperature stays at the uncooled trailing edge; the design study therefore targets the bulk temperature, which explains why real vanes eject coolant there.</div></div>
+      <div class="finding"><span class="tool">FEA set-up</span><div><b>False stress from the hub support.</b> Clamping the hub in-plane adds a spurious E·α·ΔT ≈ 2 GPa near the root; a thermally free 3-2-1 support removes it.</div></div>
+      <div class="finding"><span class="tool">Design physics</span><div><b>Radial passages cannot cool the trailing edge.</b> The peak temperature stays at the uncooled trailing edge in the whole sweep, so the design study targets the mean temperature. Real vanes eject coolant through the trailing edge.</div></div>
       <div class="finding"><span class="tool">gmsh · OpenFOAM</span><div><b>A 0.09 mm step that folded the boundary-layer mesh.</b> A local deviation that did not vanish at the shared leading edge; found by locating the negative-volume cell, fixed in the geometry generator.</div></div>
     </div>
   </section>
